@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}FITZONE. — Membership{% endblock %}
+
+{% block content %}
+<section class="membership-hero">
+  <div class="container">
+    <p class="eyebrow lime-text">SIMPLE. FLEXIBLE. MOTIVATING.</p>
+    <h1 class="display-title">CHOOSE YOUR <span class="lime-text">PLAN.</span></h1>
+    <p class="about-lead">
+      Find a membership that fits your routine and helps you stay consistent.
+    </p>
+  </div>
+</section>
+
+<section class="plans-section">
+  <div class="container plans-grid">
+    {% for plan in plans %}
+    <div class="plan-col {% if plan.featured %}featured-col{% endif %}">
+      {% if plan.badge %}
+        <div class="popular-badge">{{ plan.badge }}</div>
+      {% endif %}
+      <article class="plan-card {% if plan.featured %}featured-card{% endif %}">
+        <p class="plan-tier">{{ plan.tier }}</p>
+        <h2 class="plan-name">{{ plan.name }}</h2>
+        <div class="plan-price">{{ plan.price }} <span>/</span></div>
+        <div class="plan-period">month</div>
+        <p class="plan-desc">{{ plan.desc }}</p>
+        <ul class="plan-features">
+          {% for f in plan.features %}
+            <li><span class="check-lime">&#10003;</span> {{ f }}</li>
+          {% endfor %}
+        </ul>
+        <a href="#contact-cta" class="plan-btn {% if plan.featured %}plan-btn-lime{% endif %}">
+          {{ plan.button_text }}
+        </a>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="contact-cta" class="cta-banner lime-band">
+  <div class="container cta-wrap">
+    <div>
+      <p class="eyebrow dark-text">HAVE QUESTIONS?</p>
+      <h2 class="cta-title">WE WOULD LOVE TO HEAR FROM YOU.</h2>
+    </div>
+    <a href="{{ url_for('about') }}" class="btn btn-dark">Contact Us &rarr;</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer">
+  <div class="container footer-wrap">
+    <a href="{{ url_for('home') }}" class="brand-logo">FITZONE<span>.</span></a>
+    <p>&copy; 2026 FitZone Gym. All rights reserved.</p>
+  </div>
+</footer>
+{% endblock %}

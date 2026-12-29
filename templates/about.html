@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}FITZONE. — About Us{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="container">
+    <p class="eyebrow lime-text">GET TO KNOW US</p>
+    <h1 class="display-title">
+      MORE THAN A GYM.<br />
+      <span class="lime-text">A COMMUNITY.</span>
+    </h1>
+    <p class="about-lead">
+      We help people build healthy habits, confidence, and strength&mdash;one
+      workout at a time.
+    </p>
+  </div>
+</section>
+
+<section class="story-section">
+  <div class="container story-grid">
+    <div class="story-poster">
+      <div class="poster-top">
+        <span>FITZONE.</span>
+        <span>EST. 2026</span>
+      </div>
+      <div class="poster-ring">01</div>
+    </div>
+    <div class="story-copy">
+      <p class="eyebrow lime-text">OUR STORY</p>
+      <h2 class="section-title">FITNESS FOR EVERYBODY.</h2>
+      <p>
+        FitZone Gym is a welcoming fitness space designed to support people at every stage of their fitness journey.
+        Whether you are just starting out or working toward a new personal goal, our aim is to make training positive,
+        practical, and enjoyable.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="pillars-section">
+  <div class="container cards-3">
+    {% for p in pillars %}
+    <article class="pillar-card">
+      <div class="pillar-head">
+        <span class="pillar-num">{{ p.num }}</span>
+        <span class="pillar-slash">/</span>
+        <span class="pillar-tag">{{ p.tag }}</span>
+      </div>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.desc }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div class="container stats-grid">
+    {% for s in stats %}
+    <div class="stat-item">
+      {% if s.label == 'EST.' %}
+        <div class="stat-mini-label">EST.</div>
+        <div class="stat-big">{{ s.value }}</div>
+      {% else %}
+        <div class="stat-big">{{ s.value }}</div>
+        <div class="stat-mini-label">{{ s.label }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="facilities-section">
+  <div class="container">
+    <p class="eyebrow lime-text">INSIDE FITZONE</p>
+    <h2 class="section-title">SPACES BUILT TO MOVE.</h2>
+    <div class="facilities-grid">
+      {% for title, desc in facilities %}
+      <div class="facility-item">
+        <span class="check-lime">&#10003;</span>
+        <div>
+          <h3>{{ title }}</h3>
+          <p>{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner lime-band">
+  <div class="container cta-wrap">
+    <div>
+      <p class="eyebrow dark-text">READY TO START?</p>
+      <h2 class="cta-title">FIND YOUR PACE WITH FITZONE.</h2>
+    </div>
+    <a href="{{ url_for('membership') }}" class="btn btn-dark">View Membership Plans &rarr;</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer">
+  <div class="container footer-wrap">
+    <a href="{{ url_for('home') }}" class="brand-logo">FITZONE<span>.</span></a>
+    <p>&copy; 2026 FitZone Gym. All rights reserved.</p>
+  </div>
+</footer>
+{% endblock %}

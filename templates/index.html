@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}FITZONE. — Home{% endblock %}
+
+{% block content %}
+<section class="hero-band">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow lime-text">TRAIN SMARTER. LIVE STRONGER.</p>
+      <h1 class="display-title">
+        BUILD A<br />
+        STRONGER<br />
+        <span class="lime-text">YOU.</span>
+      </h1>
+      <p class="hero-desc">
+        Your goals. Your pace. Your fitness journey starts here. Join a supportive
+        community and make every workout count.
+      </p>
+      <a href="{{ url_for('membership') }}" class="btn btn-lime">Explore Memberships &rarr;</a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="lime-circle"></div>
+      <div class="hero-card-dark">
+        <div class="sparkle">&#10022;</div>
+        <div class="hero-card-title">
+          YOUR BEST<br />
+          SELF STARTS<br />
+          HERE.
+        </div>
+        <div class="hero-card-brand">FITZONE</div>
+      </div>
+      <div class="stat-float-card">
+        <span class="stat-num">100%</span>
+        <span class="stat-text">DEDICATED<br />TO YOUR GOALS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-band">
+  <div class="container">
+    <p class="eyebrow lime-text">WHAT WE OFFER</p>
+    <h2 class="section-title">EVERYTHING YOU NEED TO <span class="lime-text">LEVEL UP.</span></h2>
+
+    <div class="cards-3">
+      {% for item in highlights %}
+      <article class="feature-card">
+        <div class="feature-icon-box">
+          {% if item.icon == 'dumbbell' %}
+            <span class="icon-glyph">&#127947;</span>
+          {% elif item.icon == 'bolt' %}
+            <span class="icon-glyph">&#9889;</span>
+          {% else %}
+            <span class="icon-glyph">&#129496;</span>
+          {% endif %}
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner lime-band">
+  <div class="container cta-wrap">
+    <div>
+      <p class="eyebrow dark-text">READY WHEN YOU ARE</p>
+      <h2 class="cta-title">MAKE TODAY YOUR STARTING POINT.</h2>
+    </div>
+    <a href="{{ url_for('membership') }}" class="btn btn-dark">View Plans &rarr;</a>
+  </div>
+</section>
+{% endblock %}
